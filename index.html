@@ -160,7 +160,7 @@ footer{background:var(--band);color:#dfe7ff;font-size:14px}
 </div>
 </header>
 <nav><div class="wrap">
-<a href="#calendar">Calendar</a><a href="#library">Videos and PDFs</a><a href="#community">WhatsApp community</a><a href="#plan">6-month plan</a><a href="#targets">Targets and budget</a>
+<a href="#calendar">Calendar</a><a href="upcoming.html">Upcoming videos</a><a href="#community">WhatsApp community</a><a href="#plan">6-month plan</a><a href="#targets">Targets and budget</a>
 <button id="edbtn" style="margin-left:auto;flex:none">Edit text</button>
 </div></nav>
 
@@ -174,12 +174,6 @@ footer{background:var(--band);color:#dfe7ff;font-size:14px}
 <select id="fF" aria-label="Faculty"><option value="">All videos</option><option value="*">Faculty videos</option><option value="L">Long videos</option></select>
 </div>
 <div id="days"></div>
-</div></section>
-
-<section class="band" id="library"><div class="wrap">
-<h2>Videos and PDFs</h2>
-<div class="links"><a href="https://docs.google.com/spreadsheets/d/1EmacnTcBM5dgjJRFNSALH0btIqeszdxt0ZtY8ztXr5I/edit" target="_blank" rel="noopener">Open schedule sheet</a><a href="https://drive.google.com/drive/folders/1aHzVbZQcSvRYId8MNJrhUTicDb-l75KY" target="_blank" rel="noopener">Open Drive folder</a></div>
-<div class="lib" id="lib"><p class="note">PDFs and videos added to the sheet show here. Tap one to open it.</p></div>
 </div></section>
 
 <section class="band" id="community" style="background:var(--soft)"><div class="wrap">
@@ -358,12 +352,6 @@ function applyEd(){eds().forEach(el=>{const v=S.ed[el.dataset.k];if(typeof v==='
 eds().forEach(el=>el.addEventListener('blur',()=>{if(!document.body.classList.contains('edon'))return;const v=el.innerText.trim();if(S.ed[el.dataset.k]!==v){S.ed[el.dataset.k]=v;persist()}}));
 const setEd=on=>{document.body.classList.toggle('edon',on);eds().forEach(el=>on?el.setAttribute('contenteditable','plaintext-only'):el.removeAttribute('contenteditable'));$('edbtn').textContent=on?'Done editing':'Edit text'};
 $('edbtn').addEventListener('click',()=>setEd(!document.body.classList.contains('edon')));
-
-// library
-const LIB_URL=SHEET_CSV_URL?SHEET_CSV_URL.replace(/sheet=[^&]*/,'sheet='+encodeURIComponent('PDFs and keywords')):'';
-function lib(){if(!LIB_URL)return;fetch(LIB_URL,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const rows=csv(t).slice(1).filter(r=>r[0]&&(r[3]||r[4]));if(!rows.length)return;$('lib').innerHTML=rows.map(r=>`<div class="box"><b>${esc(r[0])}</b><span class="note">${esc(r[1]||'')}${r[2]?' · DM: '+esc(r[2]):''}</span><div class="md" style="padding:8px 0 0">${r[3]?`<button data-pdf="${esc(r[3])}">PDF</button>`:''}${r[4]?`<button data-play="${esc(r[4])}">&#9654; Video</button>`:''}</div></div>`).join('')}).catch(()=>{})}
-$('lib').addEventListener('click',ev=>{const pl=ev.target.closest('[data-play]');if(pl){play(pl.dataset.play,false);return}const pf=ev.target.closest('[data-pdf]');if(pf)play(pf.dataset.pdf,true)});
-lib();
 
 // boot
 let local=null;try{local=JSON.parse(localStorage.getItem(LK))}catch(x){}
