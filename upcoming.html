@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming Videos · Career Point</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08122b);--ink:light-dark(#0b1633,#e8edfb);--mut:light-dark(#56627f,#a8b3d3);--blue:#123a9c;--band:light-dark(#123a9c,#0d2563);--red:#e0262b;--line:light-dark(#e1e6f2,#1f2d52);--card:light-dark(#f5f7fc,#0f1c3d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,3.6vw,38px);font-weight:800}
+.band{padding:clamp(22px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.top p{margin:6px 0 0;color:#c3d1fb}
+.top a{color:#fff;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button,select{font:inherit;font-size:16px;color:var(--ink);min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #ff8a8d;outline-offset:2px}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.top select,.top .tab{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.top select option{color:#000}
+.top .tab.on{background:var(--red);border-color:var(--red)}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.day.today .num{color:var(--red)}
+.d .num{font-size:40px;font-weight:800;display:block;line-height:1}
+.d small{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.d em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;margin-top:6px;padding:2px 7px;border-radius:6px;background:var(--red);color:#fff}
+.list{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px 12px 0;overflow:hidden}
+.it i{align-self:stretch;background:var(--c)}
+.it b{display:block;font-size:16px}
+.it span{font-size:14px;color:var(--mut)}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px;white-space:nowrap}
+.st.s0{background:var(--line);color:var(--ink)}.st.s1{background:#ffe7a8;color:#5a3c00}.st.s2{background:#c9f0dd;color:#075c3e}
+.act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pv{background:var(--blue);border-color:var(--blue);color:#fff}
+.pv:disabled{background:transparent;border-color:var(--line);color:var(--mut);cursor:default;font-weight:400;font-size:14px}
+.msg{padding:40px 0;text-align:center;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(5,10,30,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.on{display:flex}
+.player{background:#000;border-radius:16px;max-width:860px;width:100%;padding:10px}
+.player iframe{width:100%;aspect-ratio:9/16;max-height:78vh;border:0;border-radius:10px;background:#111;display:block}
+.player.doc iframe{aspect-ratio:auto;height:80vh}
+.player .row{display:flex;justify-content:space-between;gap:8px;margin-top:8px;align-items:center;color:#fff;flex-wrap:wrap}
+.player a{color:#fff;font-weight:600}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:8px}.d{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.d .num{font-size:30px}.it{grid-template-columns:6px minmax(0,1fr)}.act{grid-column:2;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Upcoming videos</h1>
+<p>Career Point Hyderabad · what goes live and when. <a href="index.html">Back to the content plan</a></p>
+<div class="bar">
+<button class="tab on" data-v="up">Upcoming</button><button class="tab" data-v="all">All dates</button>
+<select id="fc" aria-label="Category"><option value="">All categories</option></select>
+</div>
+</div></header>
+<main class="band"><div class="wrap" id="out"><p class="msg">Loading the schedule…</p></div></main>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Preview"><div class="player" id="pl"><iframe id="fr" title="Preview" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="row"><span id="cap"></span><span><a id="op" href="#" target="_blank" rel="noopener">Open in Drive</a> &nbsp; <button id="x">Close</button></span></div></div></div>
+<script>
+// SETTINGS: same published Google Sheet as the main page
+const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/1EmacnTcBM5dgjJRFNSALH0btIqeszdxt0ZtY8ztXr5I/gviz/tq?tqx=out:csv&sheet=Schedule';
+{
+const COL={'class 10 exam help':'#2f6bff','results and proof':'#e0262b','career clarity':'#f08c00','neet short-term':'#0f9d76','motivation':'#7a5af8','parent trust':'#d63384','about career point':'#0a8fb0','sunday maths class':'#8a5a2b','fun':'#f5c400'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const t0=new Date(),TODAY=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function pdate(x){x=String(x).trim();let m=/^(\d{1,2})[\s\-\/]([A-Za-z]{3})[A-Za-z]*[\s\-\/,]+(\d{4})/.exec(x);if(m)return new Date(+m[3],MON[m[2].toLowerCase()],+m[1]);m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(x);if(m)return new Date(+m[1],m[2]-1,+m[3]);m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(x);if(m)return new Date(+m[3],m[2]-1,+m[1]);return null}
+function csv(t){const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);r.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
+const tmin=t=>{const m=/(\d+):(\d+)\s*(AM|PM)?/i.exec(t||'');if(!m)return 9999;let h=+m[1]%12;if(/pm/i.test(m[3]||''))h+=12;return h*60+ +m[2]};
+const drive=u=>{const m=/\/d\/([\w-]{10,})/.exec(u)||/[?&]id=([\w-]{10,})/.exec(u);return m?'https://drive.google.com/file/d/'+m[1]+'/preview':(/^https:\/\//.test(u)?u:'')};
+let V=[],view='up';
+function draw(){
+ const fc=$('fc').value;
+ const vs=V.filter(v=>(view==='all'||v.d>=TODAY)&&(!fc||v.c.toLowerCase()===fc));
+ if(!vs.length){$('out').innerHTML='<p class="msg">No videos to show.</p>';return}
+ const days=[...new Set(vs.map(v=>+v.d))].sort((a,b)=>a-b);
+ $('out').innerHTML=days.map(k=>{const d=new Date(k),it=vs.filter(v=>+v.d===k).sort((a,b)=>tmin(a.t)-tmin(b.t));
+  return `<div class="day${k===+TODAY?' today':''}"><div class="d"><span class="num">${d.getDate()}</span><small>Upload on ${d.toLocaleDateString('en-IN',{weekday:'short'})}, ${d.toLocaleDateString('en-IN',{month:'short'})}</small>${k===+TODAY?'<em>Today</em>':''}</div><div class="list">`+
+  it.map(v=>{const sc=/upload/i.test(v.s)?2:/production/i.test(v.s)?1:0;return `<div class="it" style="--c:${COL[v.c.toLowerCase()]||'#888'}"><i></i><div><b>${esc(v.c)}${/long/i.test(v.y)?' · Long video':''}</b><span>${esc(v.t)}${v.f?' · '+esc(v.f):''}</span><span class="st s${sc}">${['To do','Production done','Uploaded'][sc]}</span></div><div class="act">${v.v?`<button class="pv" data-u="${esc(v.v)}" data-n="${esc(v.c+' · '+v.t)}">&#9654; Preview</button>`:'<button class="pv" disabled>Preview soon</button>'}${v.p?`<button data-u="${esc(v.p)}" data-doc="1" data-n="${esc(v.c)}">PDF</button>`:''}</div></div>`}).join('')+`</div></div>`}).join('');
+}
+function open(u,doc,n){const s=drive(u);if(!s)return;$('fr').src=s;$('op').href=/^https:\/\//.test(u)?u:s;$('cap').textContent=n||'';$('pl').classList.toggle('doc',!!doc);$('ov').classList.add('on')}
+const close=()=>{$('ov').classList.remove('on');$('fr').src='about:blank'};
+$('x').addEventListener('click',close);$('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('out').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)open(b.dataset.u,b.dataset.doc,b.dataset.n)});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));draw()}));
+$('fc').addEventListener('change',draw);
+fetch(SHEET_CSV_URL,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+ const rows=csv(t),h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(x=>x.startsWith(k));
+ const I={d:ix('date'),t:ix('time'),c:ix('category'),y:ix('type'),f:ix('faculty'),s:ix('status'),v:ix('video'),p:ix('pdf')};
+ V=rows.slice(1).map(r=>({d:pdate(r[I.d]||''),t:r[I.t]||'',c:(r[I.c]||'').trim(),y:r[I.y]||'',f:(r[I.f]||'').trim(),s:r[I.s]||'',v:(r[I.v]||'').trim(),p:(r[I.p]||'').trim()})).filter(v=>v.d&&v.c);
+ const cats=[...new Set(V.map(v=>v.c))];$('fc').innerHTML+=cats.map(c=>`<option value="${esc(c.toLowerCase())}">${esc(c)}</option>`).join('');
+ draw();
+}).catch(()=>{$('out').innerHTML='<p class="msg">Could not load the schedule. Please refresh.</p>'});
+}
+</script>
+</body>
+</html>
