@@ -129,6 +129,7 @@ footer{background:var(--band);color:#dfe7ff;font-size:14px}
 @media(max-width:820px){.prog,.g2{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:8px}.dn{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.dn .num{font-size:28px}.crow{grid-template-columns:7.5em minmax(0,1fr) 3.6em}.mini .num{font-size:22px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.pvbtn{display:inline-flex;align-items:center;gap:8px;margin:4px 0 18px;padding:10px 18px;border-radius:999px;background:#fff;color:#e0262b;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.15)}.pvbtn:hover{background:#ffe9ea}
 </style>
 </head>
 <body>
@@ -136,6 +137,7 @@ footer{background:var(--band);color:#dfe7ff;font-size:14px}
 <div class="wrap">
 <div class="brand" data-k="brand">Career Point Hyderabad · All branches</div>
 <h1 data-k="h1">Content plan, Dec 2026 to Jun 2027</h1>
+<a class="pvbtn" href="upcoming.html">&#9654; Preview videos</a>
 <div class="tg">
 <div><small>Target 1</small><b data-k="t1">Class 11 admissions</b><small data-k="t1s">through the Bridge course after 10th exams</small></div>
 <div><small>Target 2</small><b data-k="t2">NEET short-term</b><small data-k="t2s">crash course after Inter exams, then long-term batch</small></div>
@@ -160,7 +162,7 @@ footer{background:var(--band);color:#dfe7ff;font-size:14px}
 </div>
 </header>
 <nav><div class="wrap">
-<a href="#calendar">Calendar</a><a href="upcoming.html">Upcoming videos</a><a href="#community">WhatsApp community</a><a href="#plan">6-month plan</a><a href="#targets">Targets and budget</a>
+<a href="#calendar">Calendar</a><a href="#community">WhatsApp community</a><a href="#plan">6-month plan</a><a href="#targets">Targets and budget</a>
 <button id="edbtn" style="margin-left:auto;flex:none">Edit text</button>
 </div></nav>
 
@@ -223,7 +225,7 @@ footer{background:var(--band);color:#dfe7ff;font-size:14px}
 
 <script>
 // SETTINGS: paste the published Google Sheet CSV link (Schedule tab) below. Leave empty to use the built-in plan.
-const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/1EmacnTcBM5dgjJRFNSALH0btIqeszdxt0ZtY8ztXr5I/gviz/tq?tqx=out:csv&sheet=Schedule';
+const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/1TR45HJVMntmNSxuE4O-kuJBKPq4rBgYPiTOejmlyLZg/gviz/tq?tqx=out:csv&sheet=Schedule';
 {
 const CAT={exam:['Class 10 exam help','#2f6bff'],result:['Results and proof','#e0262b'],career:['Career clarity','#f08c00'],neet:['NEET short-term','#0f9d76'],moti:['Motivation','#7a5af8'],parent:['Parent trust','#d63384'],about:['About Career Point','#0a8fb0'],sunday:['Sunday Maths class','#8a5a2b'],fun:['Fun','#f5c400']};
 const FAC=['Murthy sir','DA sir','Krishna sir','Devendra sir','Chandu sir'];
